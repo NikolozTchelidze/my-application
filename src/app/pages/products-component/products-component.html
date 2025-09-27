@@ -1,0 +1,9 @@
+<section>
+    @for (product of products(); track product.id) {
+        <div class="dark-card">
+            <h3 class="dark-title-small">{{ product.title }}</h3>
+            <p class="dark-text-muted">{{ product.description }}</p>
+            <p class="dark-text-muted">{{ product.price }}</p>
+        </div>
+    }   
+</section>

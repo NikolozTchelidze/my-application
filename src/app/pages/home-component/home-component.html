@@ -1,0 +1,186 @@
+<div class="dark-container">
+  <!-- Header Section -->
+  <header class="dark-header" style="padding: 1rem 0; position: sticky; top: 0; z-index: 100;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h1 class="dark-title-medium" style="color: #4a9eff;">Dashboard</h1>
+      </div>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        @if (isLoggedIn()) {
+          <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #4a9eff, #6c5ce7); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; font-weight: bold; box-shadow: 0 4px 15px rgba(74, 158, 255, 0.4);">
+            <span>{{ (userData()?.firstName || userData()?.username || userEmail()).charAt(0).toUpperCase() }}</span>
+          </div>
+          <div style="display: flex; flex-direction: column;">
+            <span class="dark-text" style="font-weight: 600; font-size: 1rem;">{{ fullName() || userData()?.username || userEmail() }}</span>
+            <span style="font-size: 0.8rem; color: #4ade80; font-weight: 500;">● Online</span>
+          </div>
+        }
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
+    <!-- Welcome Section -->
+    <section style="margin-bottom: 2rem;">
+      <div class="dark-card-large" style="text-align: center;">
+        <h2 class="dark-title-large">{{ welcomeMessage() }}</h2>
+        <p class="dark-text-muted" style="font-size: 1.1rem; margin: 0; line-height: 1.6;">Welcome to your personal dashboard. Manage your account and explore features.</p>
+      </div>
+    </section>
+
+    <div style="margin-bottom: 2rem;">
+      <button class="dark-btn-primary" (click)="getProducts()">get products</button>
+    </div>
+
+    @if (isLoggedIn()) {
+      <!-- User Information Cards -->
+      <section style="margin-bottom: 2rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+          <!-- User Profile Card -->
+          <div class="dark-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid #3d3d4d;">
+              <h3 class="dark-title-small">Profile Information</h3>
+              <div style="font-size: 1.5rem;">👤</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                <label class="dark-text-muted" style="font-weight: 500; font-size: 0.9rem;">Username</label>
+                <span class="dark-text" style="font-weight: 600; font-size: 0.9rem;">{{ userData()?.username || 'N/A' }}</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                <label class="dark-text-muted" style="font-weight: 500; font-size: 0.9rem;">Email Address</label>
+                <span class="dark-text" style="font-weight: 600; font-size: 0.9rem;">{{ userData()?.email || userEmail() || 'N/A' }}</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                <label class="dark-text-muted" style="font-weight: 500; font-size: 0.9rem;">Full Name</label>
+                <span class="dark-text" style="font-weight: 600; font-size: 0.9rem;">{{ userData()?.firstName && userData()?.lastName ? userData().firstName + ' ' + userData().lastName : fullName() || 'N/A' }}</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                <label class="dark-text-muted" style="font-weight: 500; font-size: 0.9rem;">User ID</label>
+                <span class="dark-text" style="font-weight: 600; font-size: 0.9rem;">{{ userData()?.id || 'N/A' }}</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                <label class="dark-text-muted" style="font-weight: 500; font-size: 0.9rem;">Account Status</label>
+                <span class="dark-badge-success">Active</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                <label class="dark-text-muted" style="font-weight: 500; font-size: 0.9rem;">Last Login</label>
+                <span class="dark-text" style="font-weight: 600; font-size: 0.9rem;">{{ getCurrentTime() }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Security Card -->
+          <div class="dark-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid #3d3d4d;">
+              <h3 class="dark-title-small">Security</h3>
+              <div style="font-size: 1.5rem;">🔒</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                <label class="dark-text-muted" style="font-weight: 500; font-size: 0.9rem;">Password Status</label>
+                <span class="dark-badge-info">Secure</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                <label class="dark-text-muted" style="font-weight: 500; font-size: 0.9rem;">Two-Factor Auth</label>
+                <span class="dark-badge-error">Disabled</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                <label class="dark-text-muted" style="font-weight: 500; font-size: 0.9rem;">Session Timeout</label>
+                <span class="dark-text" style="font-weight: 600; font-size: 0.9rem;">30 minutes</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Additional User Data Card -->
+          <div class="dark-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid #3d3d4d;">
+              <h3 class="dark-title-small">Additional Information</h3>
+              <div style="font-size: 1.5rem;">📋</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                <label class="dark-text-muted" style="font-weight: 500; font-size: 0.9rem;">Phone</label>
+                <span class="dark-text" style="font-weight: 600; font-size: 0.9rem;">{{ userData()?.phone || 'N/A' }}</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                <label class="dark-text-muted" style="font-weight: 500; font-size: 0.9rem;">Age</label>
+                <span class="dark-text" style="font-weight: 600; font-size: 0.9rem;">{{ userData()?.age || 'N/A' }}</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                <label class="dark-text-muted" style="font-weight: 500; font-size: 0.9rem;">Gender</label>
+                <span class="dark-text" style="font-weight: 600; font-size: 0.9rem;">{{ userData()?.gender || 'N/A' }}</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                <label class="dark-text-muted" style="font-weight: 500; font-size: 0.9rem;">Birth Date</label>
+                <span class="dark-text" style="font-weight: 600; font-size: 0.9rem;">{{ userData()?.birthDate || 'N/A' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions Card -->
+          <div class="dark-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid #3d3d4d;">
+              <h3 class="dark-title-small">Quick Actions</h3>
+              <div style="font-size: 1.5rem;">⚡</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.3rem;">
+              <button class="dark-btn-primary" style="margin: 0.3rem 0;">Edit Profile</button>
+              <button class="dark-btn-secondary" style="margin: 0.3rem 0;">Change Password</button>
+              <button class="dark-btn-danger" style="margin: 0.3rem 0;" (click)="logout()">Logout</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statistics Section -->
+      <section style="margin-bottom: 2rem;">
+        <h3 class="dark-title-medium" style="text-align: center; margin-bottom: 1.5rem;">Account Statistics</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+          <div class="dark-card" style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;">📊</div>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <span style="font-size: 2rem; font-weight: 700; color: #4a9eff;">1</span>
+              <span class="dark-text-muted" style="font-size: 0.9rem; font-weight: 500;">Active Sessions</span>
+            </div>
+          </div>
+          <div class="dark-card" style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;">⏰</div>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <span style="font-size: 2rem; font-weight: 700; color: #4a9eff;">0</span>
+              <span class="dark-text-muted" style="font-size: 0.9rem; font-weight: 500;">Pending Tasks</span>
+            </div>
+          </div>
+          <div class="dark-card" style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;">🔔</div>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <span style="font-size: 2rem; font-weight: 700; color: #4a9eff;">3</span>
+              <span class="dark-text-muted" style="font-size: 0.9rem; font-weight: 500;">Notifications</span>
+            </div>
+          </div>
+          <div class="dark-card" style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;">📈</div>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <span style="font-size: 2rem; font-weight: 700; color: #4a9eff;">100%</span>
+              <span class="dark-text-muted" style="font-size: 0.9rem; font-weight: 500;">Account Health</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    } @else {
+      <!-- No User State -->
+      <div class="dark-card-large" style="text-align: center;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">🚫</div>
+        <h3 class="dark-title-medium">No User Data Available</h3>
+        <p class="dark-text-muted" style="font-size: 1.1rem; margin-bottom: 2rem;">Please login to access your dashboard.</p>
+        <button class="dark-btn-primary" style="padding: 1rem 2rem;" (click)="logout()">Go to Login</button>
+      </div>
+    }
+  </main>
+
+  <!-- Footer -->
+  <footer class="dark-footer" style="margin-top: 2rem;">
+    <p style="margin: 0; font-size: 0.9rem;">&copy; 2024 Dashboard. All rights reserved.</p>
+  </footer>
+</div>

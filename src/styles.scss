@@ -1,1 +1,345 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Dark Theme Global Styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0f0f23;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  background-color: #0f0f23;
+}
+
+/* Scrollbar Styling for Dark Theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a2e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d3d4d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4a4a5a;
+}
+
+/* Global Link Styles */
+a {
+  color: #4a9eff;
+  text-decoration: none;
+  
+  &:hover {
+    color: #6c5ce7;
+    text-decoration: underline;
+  }
+}
+
+/* Global Button Styles */
+button {
+  font-family: inherit;
+}
+
+/* Global Input Styles */
+input, textarea, select {
+  font-family: inherit;
+}
+
+/* ===== REUSABLE DARK THEME COMPONENTS ===== */
+
+/* Dark Theme Container */
+.dark-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #ffffff;
+}
+
+/* Dark Theme Cards */
+.dark-card {
+  background: rgba(30, 30, 46, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(45, 45, 61, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.dark-card-large {
+  @extend .dark-card;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Dark Theme Form Elements */
+.dark-form {
+  background: #1e1e2e;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  border: 1px solid #2d2d3d;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #4a9eff, #6c5ce7);
+  }
+}
+
+.dark-input {
+  width: 100%;
+  padding: 15px 20px;
+  border: 2px solid #3d3d4d;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: #2a2a3a;
+  color: #ffffff;
+  box-sizing: border-box;
+
+  &:focus {
+    outline: none;
+    border-color: #4a9eff;
+    background: #2d2d3d;
+    box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.2);
+  }
+
+  &::placeholder {
+    color: #8a8a9a;
+    font-weight: 400;
+  }
+
+  &.error {
+    border-color: #ff6b6b;
+    background: #3d2a2a;
+
+    &:focus {
+      border-color: #ff6b6b;
+      box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+    }
+  }
+}
+
+/* Dark Theme Buttons */
+.dark-btn {
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.dark-btn-primary {
+  @extend .dark-btn;
+  background: linear-gradient(135deg, #4a9eff 0%, #6c5ce7 100%);
+  color: white;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(74, 158, 255, 0.4);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.dark-btn-secondary {
+  @extend .dark-btn;
+  background: #2a2a3a;
+  color: #4a9eff;
+  border: 2px solid #4a9eff;
+
+  &:hover:not(:disabled) {
+    background: #4a9eff;
+    color: white;
+  }
+}
+
+.dark-btn-danger {
+  @extend .dark-btn;
+  background: #ff6b6b;
+  color: white;
+
+  &:hover:not(:disabled) {
+    background: #ff5252;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.5);
+  }
+}
+
+/* Dark Theme Headers */
+.dark-header {
+  background: rgba(30, 30, 46, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid #2d2d3d;
+}
+
+.dark-title {
+  color: #ffffff;
+  font-weight: 600;
+  margin: 0;
+}
+
+.dark-title-large {
+  @extend .dark-title;
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.dark-title-medium {
+  @extend .dark-title;
+  font-size: 1.8rem;
+}
+
+.dark-title-small {
+  @extend .dark-title;
+  font-size: 1.3rem;
+}
+
+/* Dark Theme Text */
+.dark-text {
+  color: #ffffff;
+}
+
+.dark-text-muted {
+  color: #b0b0b0;
+}
+
+.dark-text-secondary {
+  color: #8a8a9a;
+}
+
+/* Dark Theme Status Badges */
+.dark-badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.dark-badge-success {
+  @extend .dark-badge;
+  background: #1e3a1e;
+  color: #4ade80;
+}
+
+.dark-badge-info {
+  @extend .dark-badge;
+  background: #1e2a3a;
+  color: #4a9eff;
+}
+
+.dark-badge-error {
+  @extend .dark-badge;
+  background: #3d2a2a;
+  color: #ff6b6b;
+}
+
+/* Dark Theme Error Messages */
+.dark-error-message {
+  margin-top: 5px;
+  color: #ff6b6b;
+  font-size: 13px;
+  font-weight: 500;
+  display: none;
+
+  &.error {
+    display: block;
+    animation: slideDown 0.3s ease;
+  }
+}
+
+/* Dark Theme Dividers */
+.dark-divider {
+  border-top: 1px solid #3d3d4d;
+}
+
+.dark-divider-thick {
+  border-top: 2px solid #3d3d4d;
+}
+
+/* Dark Theme Footer */
+.dark-footer {
+  background: rgba(0, 0, 0, 0.3);
+  color: #b0b0b0;
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid #2d2d3d;
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Utilities */
+@media (max-width: 768px) {
+  .dark-form {
+    padding: 30px 20px;
+  }
+  
+  .dark-title-large {
+    font-size: 2rem;
+  }
+  
+  .dark-card {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dark-form {
+    padding: 20px 15px;
+  }
+  
+  .dark-title-large {
+    font-size: 1.8rem;
+  }
+}

@@ -1,0 +1,69 @@
+<div class="dark-container">
+  <div class="dark-form" style="max-width: 450px; margin: 20px auto;">
+    <h2 class="dark-title-large">Create Account</h2>
+    
+    <form (ngSubmit)="onSubmit()">
+      <div style="margin-bottom: 20px;">
+        <input
+          type="text"
+          class="dark-input"
+          [value]="fullName()"
+          placeholder="Full Name"
+          [class.error]="isFullNameValid()"
+          (input)="onFullNameChange($event)"
+        />
+        <div class="dark-error-message" [class.error]="isFullNameValid()">
+          <p>Full name is required</p>
+        </div>
+      </div>
+      
+      <div style="margin-bottom: 20px;">
+        <input
+          type="email"
+          class="dark-input"
+          [value]="email()"
+          placeholder="Email"
+          [class.error]="isEmailValid()"
+          (input)="onEmailChange($event)"
+        />
+        <div class="dark-error-message" [class.error]="isEmailValid()">
+          <p>Email is not valid</p>
+        </div>
+      </div>
+      
+      <div style="margin-bottom: 20px;">
+        <input
+          type="password"
+          class="dark-input"
+          [value]="password()"
+          placeholder="Password"
+          [class.error]="isPasswordValid()"
+          (input)="onPasswordChange($event)"
+        />
+        <div class="dark-error-message" [class.error]="isPasswordValid()">
+          <p>Password must be at least 8 characters</p>
+        </div>
+      </div>
+      
+      <div style="margin-bottom: 20px;">
+        <input
+          type="password"
+          class="dark-input"
+          [value]="confirmPassword()"
+          placeholder="Confirm Password"
+          [class.error]="isConfirmPasswordValid()"
+          (input)="onConfirmPasswordChange($event)"
+        />
+        <div class="dark-error-message" [class.error]="isConfirmPasswordValid()">
+          <p>Passwords do not match</p>
+        </div>
+      </div>
+      
+      <button type="submit" class="dark-btn-primary" style="width: 100%; margin-top: 10px;">Create Account</button>
+    </form>
+    
+    <div class="dark-divider" style="margin-top: 30px; padding-top: 20px;">
+      <p class="dark-text-secondary" style="text-align: center; font-size: 14px;">Already have an account? <a href="#">Sign in</a></p>
+    </div>
+  </div>
+</div>
