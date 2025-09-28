@@ -1,19 +1,18 @@
 <div class="dark-container" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;">
   <h2 class="dark-title-large">Login</h2>
   
-  <form (ngSubmit)="onSubmit()" class="dark-form" style="max-width: 400px;">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="dark-form" style="max-width: 400px;">
     <div style="margin-bottom: 20px;">
       <input 
         type="text" 
         placeholder="Username" 
-        [value]="username()"
-        (input)="onUsernameChange($event)"
-        [class.error]="usernameError()"
+        formControlName="username"
+        [class.error]="getUsernameError()"
         class="dark-input"
       />
-      @if (usernameError()) {
+      @if (getUsernameError()) {
         <div class="dark-error-message error">
-          <span>{{ usernameError() }}</span>
+          <span>{{ getUsernameError() }}</span>
         </div>
       }
     </div>
@@ -22,14 +21,13 @@
       <input 
         type="password" 
         placeholder="Password" 
-        [value]="password()"
-        (input)="onPasswordChange($event)"
-        [class.error]="passwordError()"
+        formControlName="password"
+        [class.error]="getPasswordError()"
         class="dark-input"
       />
-      @if (passwordError()) {
+      @if (getPasswordError()) {
         <div class="dark-error-message error">
-          <span>{{ passwordError() }}</span>
+          <span>{{ getPasswordError() }}</span>
         </div>
       }
     </div>
@@ -38,26 +36,25 @@
       <input 
         type="checkbox" 
         id="rememberMe"
-        [checked]="rememberMe()"
-        (change)="onRememberMeChange($event)"
+        formControlName="rememberMe"
         style="width: 18px; height: 18px; accent-color: #4a9eff;"
       />
       <label for="rememberMe" class="dark-text-secondary" style="font-size: 14px; cursor: pointer;">Remember me</label>
     </div>
 
-    @if (errorMessage()) {
+    @if (errorMessage) {
       <div class="dark-error-message error" style="margin-bottom: 20px;">
-        <span>{{ errorMessage() }}</span>
+        <span>{{ errorMessage }}</span>
       </div>
     }
 
     <button 
       type="submit" 
-      [disabled]="!isFormValid() || isLoading()"
+      [disabled]="loginForm.invalid || isLoading"
       class="dark-btn-primary"
       style="width: 100%;"
     >
-      @if (isLoading()) {
+      @if (isLoading) {
         Loading...
       } @else {
         Login
@@ -66,9 +63,10 @@
   </form>
 
   <div style="margin-top: 30px; padding: 20px; background: rgba(255, 255, 255, 0.1); border-radius: 8px; color: white; font-size: 12px;">
-    <p style="margin: 5px 0;">Username: {{ username() }}</p>
-    <p style="margin: 5px 0;">Password: {{ password() }}</p>
-    <p style="margin: 5px 0;">Remember Me: {{ rememberMe() }}</p>
-    <p style="margin: 5px 0;">Form Valid: {{ isFormValid() }}</p>
+    <p style="margin: 5px 0;">Username: {{ loginForm.get('username')?.value }}</p>
+    <p style="margin: 5px 0;">Password: {{ loginForm.get('password')?.value }}</p>
+    <p style="margin: 5px 0;">Remember Me: {{ loginForm.get('rememberMe')?.value }}</p>
+    <p style="margin: 5px 0;">Form Valid: {{ loginForm.valid }}</p>
+    <p style="margin: 5px 0;">Form Status: {{ loginForm.status }}</p>
   </div>
 </div>

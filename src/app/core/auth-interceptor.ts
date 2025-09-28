@@ -4,10 +4,8 @@ import { inject } from '@angular/core';
 
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  
   const auth = inject(AuthService);
   const token = auth.token;
-  
   let authRequest = req;
   
   // Only add Authorization header if token exists

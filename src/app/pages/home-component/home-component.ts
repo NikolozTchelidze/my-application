@@ -1,8 +1,7 @@
 import { Component, signal, computed, inject, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
-import { ApiService } from '../../services/api.service';
 
 @Component({
   selector: 'app-home-component',
@@ -11,8 +10,7 @@ import { ApiService } from '../../services/api.service';
   styleUrl: './home-component.scss'
 })
 export class HomeComponent implements OnInit {
-  private route = inject(ActivatedRoute);
-  private router = inject(Router);
+  router = inject(Router);
   private authService = inject(AuthService);
   ngOnInit() {
     // Load user data from localStorage
@@ -62,14 +60,4 @@ export class HomeComponent implements OnInit {
     return new Date().toLocaleString();
   }
 
-  // Method to clear user data (logout)
-  logout() {
-    this.authService.clearUserData();
-    this.userData.set(null);
-    this.userEmail.set('');
-    this.userPassword.set('');
-    this.fullName.set('');
-    this.isLoggedIn.set(false);
-    this.router.navigate(['/login']);
-  }
 }

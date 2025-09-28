@@ -1,26 +1,5 @@
 <div class="dark-container">
-  <!-- Header Section -->
-  <header class="dark-header" style="padding: 1rem 0; position: sticky; top: 0; z-index: 100;">
-    <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center;">
-      <div>
-        <h1 class="dark-title-medium" style="color: #4a9eff;">Dashboard</h1>
-      </div>
-      <div style="display: flex; align-items: center; gap: 1rem;">
-        @if (isLoggedIn()) {
-          <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #4a9eff, #6c5ce7); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; font-weight: bold; box-shadow: 0 4px 15px rgba(74, 158, 255, 0.4);">
-            <span>{{ (userData()?.firstName || userData()?.username || userEmail()).charAt(0).toUpperCase() }}</span>
-          </div>
-          <div style="display: flex; flex-direction: column;">
-            <span class="dark-text" style="font-weight: 600; font-size: 1rem;">{{ fullName() || userData()?.username || userEmail() }}</span>
-            <span style="font-size: 0.8rem; color: #4ade80; font-weight: 500;">● Online</span>
-          </div>
-        }
-      </div>
-    </div>
-  </header>
-
   <!-- Main Content -->
-  <main style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
     <!-- Welcome Section -->
     <section style="margin-bottom: 2rem;">
       <div class="dark-card-large" style="text-align: center;">
@@ -128,7 +107,6 @@
             <div style="display: flex; flex-direction: column; gap: 0.3rem;">
               <button class="dark-btn-primary" style="margin: 0.3rem 0;">Edit Profile</button>
               <button class="dark-btn-secondary" style="margin: 0.3rem 0;">Change Password</button>
-              <button class="dark-btn-danger" style="margin: 0.3rem 0;" (click)="logout()">Logout</button>
             </div>
           </div>
         </div>
@@ -174,13 +152,7 @@
         <div style="font-size: 4rem; margin-bottom: 1rem;">🚫</div>
         <h3 class="dark-title-medium">No User Data Available</h3>
         <p class="dark-text-muted" style="font-size: 1.1rem; margin-bottom: 2rem;">Please login to access your dashboard.</p>
-        <button class="dark-btn-primary" style="padding: 1rem 2rem;" (click)="logout()">Go to Login</button>
+        <button class="dark-btn-primary" style="padding: 1rem 2rem;" (click)="router.navigate(['/login'])">Go to Login</button>
       </div>
     }
-  </main>
-
-  <!-- Footer -->
-  <footer class="dark-footer" style="margin-top: 2rem;">
-    <p style="margin: 0; font-size: 0.9rem;">&copy; 2024 Dashboard. All rights reserved.</p>
-  </footer>
 </div>

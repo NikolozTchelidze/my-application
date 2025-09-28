@@ -1,0 +1,19 @@
+<div class="dark-container">
+  <!-- Header Section -->
+  <app-header-component 
+    [isLoggedIn]="isLoggedIn"
+    [userData]="userData"
+    [userEmail]="userEmail"
+    [fullName]="fullName">
+  </app-header-component>
+
+  <!-- Main Content -->
+  <main style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer -->
+  <footer class="dark-footer" style="margin-top: 2rem;">
+    <p style="margin: 0; font-size: 0.9rem;">&copy; 2024 Dashboard. All rights reserved.</p>
+  </footer>
+</div>

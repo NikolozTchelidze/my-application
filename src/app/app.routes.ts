@@ -3,10 +3,18 @@ import { LoginComponent } from './pages/login-component/login-component/login-co
 import { HomeComponent } from './pages/home-component/home-component';
 import { AuthComponent } from './pages/auth-component/auth-component';
 import { ProductsComponent } from './pages/products-component/products-component';
+import { MainLayoutComponent } from './layout/main-layout/main-layout';
 
 export const routes: Routes = [
     {path: 'login', component: LoginComponent},
-    {path: 'home', component: HomeComponent},
-    {path: 'auth', component: AuthComponent},
-    {path: 'products', component: ProductsComponent},
+    {
+      path: '',
+      component: MainLayoutComponent,
+      children: [
+        {path: 'home', component: HomeComponent},
+        {path: 'auth', component: AuthComponent},
+        {path: 'products', component: ProductsComponent},
+      ]
+    },
+    {path: '**', redirectTo: '/login'}
 ];
