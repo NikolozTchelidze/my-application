@@ -1,0 +1,31 @@
+<div class="table-container">
+  <table class="data-table">
+    <thead>
+      <tr>
+        @for (column of columns; track column) {
+          <th class="table-header">{{ column }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @if (data.length === 0) {
+        <tr class="empty-row">
+          <td [colSpan]="columns.length" class="empty-cell">
+            <div class="empty-state">
+              <div class="empty-icon">📋</div>
+              <p class="empty-text">No data available</p>
+            </div>
+          </td>
+        </tr>
+      } @else {
+        @for (row of data; track $index) {
+          <tr class="table-row">
+            @for (column of columns; track column) {
+              <td class="table-cell">{{ row[column] }}</td>
+            }
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>

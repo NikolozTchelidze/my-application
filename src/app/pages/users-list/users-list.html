@@ -1,48 +1,19 @@
 <section>
+    <!-- Simple Table -->
     @if (usersLoading()) {
-        <div class="dark-card" style="text-align: center; padding: 2rem;">
+        <div style="text-align: center; padding: 2rem; background: #2d2d3d; border-radius: 8px;">
             <div style="font-size: 2rem; margin-bottom: 1rem;">⏳</div>
-            <p class="dark-text">Loading users...</p>
+            <p style="color: #a0a0a0;">Loading users...</p>
         </div>
     } @else if (usersError()) {
-        <div class="dark-card" style="text-align: center; padding: 2rem;">
+        <div style="text-align: center; padding: 2rem; background: #2d2d3d; border-radius: 8px;">
             <div style="font-size: 2rem; margin-bottom: 1rem;">❌</div>
-            <p class="dark-text" style="color: #ff6b6b;">{{ usersError() }}</p>
-        </div>
-    } @else if (users().length === 0) {
-        <div class="dark-card" style="text-align: center; padding: 2rem;">
-            <div style="font-size: 2rem; margin-bottom: 1rem;">👥</div>
-            <p class="dark-text">No users available. Click "Get Users List" to load them.</p>
+            <p style="color: #ff6b6b;">{{ usersError() }}</p>
         </div>
     } @else {
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
-            @for (user of users(); track user.id) {
-                <div class="dark-card">
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #4a9eff, #6c5ce7); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; font-weight: bold;">
-                            <span>{{ user.firstName?.charAt(0) || user.username?.charAt(0) || 'U' }}</span>
-                        </div>
-                        <div>
-                            <h3 class="dark-title-small">{{ user.firstName }} {{ user.lastName }}</h3>
-                            <p class="dark-text-muted">@{{ user.username }}</p>
-                        </div>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                        <div style="display: flex; justify-content: space-between;">
-                            <span class="dark-text-muted">Email:</span>
-                            <span class="dark-text">{{ user.email }}</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between;">
-                            <span class="dark-text-muted">Phone:</span>
-                            <span class="dark-text">{{ user.phone || 'N/A' }}</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between;">
-                            <span class="dark-text-muted">Age:</span>
-                            <span class="dark-text">{{ user.age || 'N/A' }}</span>
-                        </div>
-                    </div>
-                </div>
-            }
-        </div>
+        <app-table-component
+            [columns]="columns"
+            [data]="users()">
+        </app-table-component>
     }
 </section>
