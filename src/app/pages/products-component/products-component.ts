@@ -1,5 +1,5 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { ProductsService } from '../../services/products.service';
+import { Component, inject } from '@angular/core';
+import { DataService } from '../../services/data.service';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -8,15 +8,11 @@ import { CommonModule } from '@angular/common';
   templateUrl: './products-component.html',
   styleUrl: './products-component.scss'
 })
-export class ProductsComponent implements OnInit {
-  private productsService = inject(ProductsService);
-  products = signal<any[]>([]);
+export class ProductsComponent {
+  private dataService = inject(DataService);
   
-  ngOnInit() {
-    this.productsService.getProducts().subscribe((response: any) => {
-      console.log(response);
-      // The API returns an object with a 'products' array
-      this.products.set(response.products || []);
-    });
-  }
+  // Access signals from the shared data service
+  products = this.dataService.products;
+  productsLoading = this.dataService.productsLoading;
+  productsError = this.dataService.productsError;
 }

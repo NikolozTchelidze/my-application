@@ -1,9 +1,26 @@
 <section>
-    @for (product of products(); track product.id) {
-        <div class="dark-card">
-            <h3 class="dark-title-small">{{ product.title }}</h3>
-            <p class="dark-text-muted">{{ product.description }}</p>
-            <p class="dark-text-muted">{{ product.price }}</p>
+    @if (productsLoading()) {
+        <div class="dark-card" style="text-align: center; padding: 2rem;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;">⏳</div>
+            <p class="dark-text">Loading products...</p>
         </div>
-    }   
+    } @else if (productsError()) {
+        <div class="dark-card" style="text-align: center; padding: 2rem;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;">❌</div>
+            <p class="dark-text" style="color: #ff6b6b;">{{ productsError() }}</p>
+        </div>
+    } @else if (products().length === 0) {
+        <div class="dark-card" style="text-align: center; padding: 2rem;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;">📦</div>
+            <p class="dark-text">No products available. Click "Get Products" to load them.</p>
+        </div>
+    } @else {
+        @for (product of products(); track product.id) {
+            <div class="dark-card">
+                <h3 class="dark-title-small">{{ product.title }}</h3>
+                <p class="dark-text-muted">{{ product.description }}</p>
+                <p class="dark-text-muted">${{ product.price }}</p>
+            </div>
+        }
+    }
 </section>
